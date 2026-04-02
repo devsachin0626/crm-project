@@ -1,0 +1,16 @@
+export const STATUS_OPTIONS = [
+  "New Lead",
+  "Contacted",
+  "Interested",
+  "Hot Lead",
+  "KYC Pending",
+  "KYC Done",
+  "Account Opening",
+  "Account Opened",
+  "Follow-up",
+  "Call Back Later",
+  "Not Interested",
+  "Wrong Number",
+  "Switch Off",
+  "Not Reachable",
+];
