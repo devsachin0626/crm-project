@@ -7,6 +7,9 @@ export default function LeadRow({
   onDelete,
   onUpdate,
   isActive,
+  agentMap,
+  selectedLeads,
+  setSelectedLeads,
 }) {
   const [open, setOpen] = useState(false);
 
@@ -24,6 +27,19 @@ export default function LeadRow({
   return (
     <>
       <tr className={rowClass}>
+        <td>
+  <input
+    type="checkbox"
+    checked={selectedLeads.includes(lead.id)}
+    onChange={() => {
+      setSelectedLeads((prev) =>
+        prev.includes(lead.id)
+          ? prev.filter((id) => id !== lead.id)
+          : [...prev, lead.id]
+      );
+    }}
+  />
+</td>
         <td>{lead.name}</td>
         <td>{lead.phone}</td>
 
@@ -60,7 +76,17 @@ export default function LeadRow({
             Delete
           </button>
         </td>
+
+        <td>
+  {agentMap[lead.assignedTo] || "Unassigned"}
+</td>
+
+
+
+
       </tr>
+
+
 
       {/* 🔥 MODAL */}
       {open && (

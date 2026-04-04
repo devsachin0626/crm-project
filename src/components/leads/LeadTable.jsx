@@ -5,6 +5,10 @@ export default function LeadTable({
   onDelete,
   onUpdate,
   activeIndex,
+  agentMap,
+   selectedLeads,
+  setSelectedLeads
+  
 }) {
   return (
     <table className="w-full border">
@@ -16,8 +20,10 @@ export default function LeadTable({
           <th>Follow-up</th>
           <th>Notes</th>
           <th>Action</th>
+          <th>Agent</th>
         </tr>
       </thead>
+      
 
       <tbody>
         {leads.map((lead, index) => (
@@ -27,6 +33,9 @@ export default function LeadTable({
             onDelete={onDelete}
             onUpdate={onUpdate}
             isActive={index === activeIndex}
+            agentMap={agentMap}
+             selectedLeads={selectedLeads}
+  setSelectedLeads={setSelectedLeads}
           />
         ))}
       </tbody>

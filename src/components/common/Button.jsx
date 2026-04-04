@@ -1,14 +1,19 @@
-import { logoutUser } from "../auth/authService";
-
-const handleLogout = async () => {
-  await logoutUser();
-};
-
-export default function Button({ children, onClick, className }) {
+export default function Button({
+  children,
+  onClick,
+  className = "",
+  disabled = false,
+}) {
   return (
     <button
       onClick={onClick}
-      className={`px-3 py-2 text-white rounded ${className}`}
+      disabled={disabled}
+      className={`px-4 py-2 rounded text-white transition 
+        ${
+          disabled
+            ? "bg-gray-400 cursor-not-allowed"
+            : className + " hover:opacity-90"
+        }`}
     >
       {children}
     </button>
