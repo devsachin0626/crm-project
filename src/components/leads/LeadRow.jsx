@@ -8,8 +8,8 @@ export default function LeadRow({
   onUpdate,
   isActive,
   agentMap,
+  toggleSelect,     
   selectedLeads,
-  setSelectedLeads,
 }) {
   const [open, setOpen] = useState(false);
 
@@ -31,13 +31,7 @@ export default function LeadRow({
   <input
     type="checkbox"
     checked={selectedLeads.includes(lead.id)}
-    onChange={() => {
-      setSelectedLeads((prev) =>
-        prev.includes(lead.id)
-          ? prev.filter((id) => id !== lead.id)
-          : [...prev, lead.id]
-      );
-    }}
+    onChange={() => toggleSelect(lead.id)}  
   />
 </td>
         <td>{lead.name}</td>

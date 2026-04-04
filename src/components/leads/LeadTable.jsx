@@ -6,8 +6,8 @@ export default function LeadTable({
   onUpdate,
   activeIndex,
   agentMap,
-   selectedLeads,
-  setSelectedLeads
+    toggleSelect,
+  selectedLeads,
   
 }) {
   return (
@@ -34,8 +34,8 @@ export default function LeadTable({
             onUpdate={onUpdate}
             isActive={index === activeIndex}
             agentMap={agentMap}
-             selectedLeads={selectedLeads}
-  setSelectedLeads={setSelectedLeads}
+              toggleSelect={toggleSelect}          
+  selectedLeads={selectedLeads}
           />
         ))}
       </tbody>
