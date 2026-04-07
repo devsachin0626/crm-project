@@ -8,6 +8,7 @@ import StatusFilter from "../components/leads/StatusFilter";
 import ActiveLeadCard from "../components/leads/ActiveLeadCard";
 
 import { STATUS_OPTIONS } from "../constants/status";
+import AgentStatsPopup from "../components/leads/AgentStatsPopup";
 
 export default function Leads() {
   const {
@@ -26,6 +27,7 @@ export default function Leads() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedLeads, setSelectedLeads] = useState([]);
   const [selectedAgent, setSelectedAgent] = useState("all");
+  const [activeAgent, setActiveAgent] = useState(null);
 
   // 🔥 visible leads
   const visibleLeads =
@@ -138,9 +140,20 @@ leads.forEach((l) => {
 
   return (
     <div className="p-6">
+      {activeAgent && (
+  <div style={{ background: "yellow", padding: 10 }}>
+    🔥 DASHBOARD ACTIVE: {activeAgent.name}
+  </div>
+)}
       <h2 className="mb-4 text-xl font-bold">
         {role === "admin" ? "📊 All Leads" : "📞 My Leads"}
       </h2>
+
+      <AgentStatsPopup
+  activeAgent={activeAgent}
+  setActiveAgent={setActiveAgent}
+  leads={leads}
+/>
 
       <AgentFilterControls
         role={role}
@@ -150,7 +163,11 @@ leads.forEach((l) => {
         selectedLeads={selectedLeads}
         onTransfer={handleTransfer}
         onAutoDistribute={handleAutoDistribute}
+        agentWorkload={agentWorkload}
+  setActiveAgent={setActiveAgent}
       />
+
+
 
       <StatusFilter
         STATUS_OPTIONS={STATUS_OPTIONS}

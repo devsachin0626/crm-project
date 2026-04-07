@@ -7,7 +7,7 @@ export default function useAgents() {
 
   useEffect(() => {
     const q = query(
-      collection(db, "agents"),
+      collection(db, "users"),
       where("role", "==", "agent")
     );
 

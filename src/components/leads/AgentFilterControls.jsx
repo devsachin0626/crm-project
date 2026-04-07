@@ -8,43 +8,69 @@ export default function AgentFilterControls({
   selectedLeads,
   onTransfer,
   onAutoDistribute,
+  agentWorkload,
+  setActiveAgent,
 }) {
   if (role !== "admin") return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 mb-4">
-      
-      <select
-        value={selectedAgent}
-        onChange={(e) => setSelectedAgent(e.target.value)}
-        className="px-2 py-1 border rounded"
-      >
-        <option value="all">All Agents</option>
+    <div className="mb-4 space-y-3">
 
-        {agents.map((agent) => (
-          <option key={agent.id} value={agent.email}>
-            {agent.name || agent.email}
-          </option>
+      {/* 🔽 FILTER DROPDOWN */}
+      <div className="flex gap-3">
+        <select
+          value={selectedAgent}
+          onChange={(e) => setSelectedAgent(e.target.value)}
+          className="px-2 py-1 border rounded"
+        >
+          <option value="all">All Agents</option>
+
+          {agents.map((a) => (
+            <option key={a.id} value={a.email}>
+              {a.name} ({agentWorkload?.[a.email] || 0})
+            </option>
+          ))}
+        </select>
+
+        <Button
+          onClick={onTransfer}
+          className="bg-blue-500"
+          disabled={
+            selectedAgent === "all" || selectedLeads.length === 0
+          }
+        >
+          Transfer
+        </Button>
+
+        <Button
+          onClick={onAutoDistribute}
+          className="bg-green-500"
+          disabled={selectedLeads.length === 0}
+        >
+          Auto Distribute
+        </Button>
+      </div>
+
+      {/* 🔥 AGENT BUTTONS (DASHBOARD CLICK) */}
+      <div className="flex flex-wrap gap-2">
+        {agents.map((a) => (
+          <button
+            key={a.id}
+            onClick={() => {
+              console.log("AGENT CLICK:", a);
+              setActiveAgent(a);
+            }}
+            className="px-3 py-1 bg-gray-200 rounded hover:bg-blue-500 hover:text-white"
+          >
+            {a.name}
+
+            <span className="ml-2 text-xs bg-blue-500 text-white px-2 py-0.5 rounded">
+              {agentWorkload?.[a.email] || 0}
+            </span>
+          </button>
         ))}
-      </select>
+      </div>
 
-      <Button
-        onClick={onTransfer}
-        className="bg-blue-500"
-        disabled={
-          selectedAgent === "all" || selectedLeads.length === 0
-        }
-      >
-        Transfer
-      </Button>
-
-      <Button
-        onClick={onAutoDistribute}
-        className="bg-green-500"
-        disabled={selectedLeads.length === 0}
-      >
-        Auto Distribute
-      </Button>
     </div>
   );
 }
